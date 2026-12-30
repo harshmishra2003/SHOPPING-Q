@@ -1,18 +1,22 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { ShopProvider } from '@/components/shop-store';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <ShopProvider>
+      <ThemeProvider value={DefaultTheme}>
+        <Stack
+          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#F7F6F1' } }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="product/[id]" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="checkout" options={{ animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="order-confirmation" options={{ animation: 'fade' }} />
+        </Stack>
+      </ThemeProvider>
+    </ShopProvider>
   );
 }
